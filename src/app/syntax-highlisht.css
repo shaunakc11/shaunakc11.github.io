@@ -1,0 +1,65 @@
+pre {
+  overflow-x: auto;
+}
+
+
+figure>figcaption {
+  /* background-color: #312d2d; */
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  padding-left: 12px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+/* highlight lines css */
+span[data-highlighted-line]>span {
+  background-color: #9f123980;
+  padding: 3px;
+  color: rgb(249 168 212/ 1) !important;
+  font-weight: bolder;
+}
+
+/* highlight chars css */
+mark[data-highlighted-chars] {
+  background-color: #9f123980;
+  /* color: rgb(249 168 212/ 1) !important; */
+  padding: 5px;
+}
+
+mark[data-highlighted-chars]>span {
+  color: rgb(249 168 212/ 1) !important;
+  font-weight: bolder;
+}
+
+code {
+  counter-reset: line;
+}
+
+code>span {
+  padding-left: 18px;
+}
+
+code[data-line-numbers]>span {
+  padding: 0;
+}
+
+code[data-line-numbers]>[data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+
+  /* Other styling */
+  display: inline-block;
+  width: 1rem;
+  margin-right: 1.5rem;
+  text-align: right;
+  color: #6f6f6f;
+}
+
+code[data-line-numbers-max-digits="2"]>[data-line]::before {
+  width: 2rem;
+}
+
+code[data-line-numbers-max-digits="3"]>[data-line]::before {
+  width: 3rem;
+}

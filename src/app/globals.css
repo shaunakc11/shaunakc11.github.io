@@ -1,0 +1,161 @@
+@import "./syntax-highlisht.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens. Everything on the homepage reads from these, including the raycaster. */
+:root {
+  --bg: #f6f6f4;
+  --cell: #ffffff;
+  --cell-alt: #fafaf9;
+  --line: #e2e2de;
+  --ink: #18181b;
+  --muted: #525252;
+  --faint: #737373;
+  --accent: #3d5a80;
+
+  /* raycaster palette */
+  --rc-ceil: #e9e8e3;
+  --rc-floor: #d6d4cd;
+  --rc-fog: #f1f0ec;
+  --rc-w1: #7d8794;
+  --rc-w2: #a8907c;
+  --rc-w3: #8b9a86;
+  --rc-mm: #18181b;
+}
+
+html.dark {
+  --bg: #0e0e0f;
+  --cell: #151517;
+  --cell-alt: #18181a;
+  --line: #2a2a2e;
+  --ink: #ededee;
+  --muted: #b4b4ba;
+  --faint: #8e8e95;
+  --accent: #9fb4d3;
+
+  --rc-ceil: #1b1b1e;
+  --rc-floor: #232326;
+  --rc-fog: #141416;
+  --rc-w1: #5d6672;
+  --rc-w2: #7d6a5b;
+  --rc-w3: #66735f;
+  --rc-mm: #ededee;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::selection {
+    background-color: var(--ink);
+    color: var(--cell);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Entrance animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blurIn {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-blur-in {
+  animation: blurIn 0.6s ease-out forwards;
+}
+
+/* Dark mode keeps the same paper-and-ink hierarchy, just after sunset. */
+html.dark,
+html.dark body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.dark .bg-white { background-color: var(--cell); }
+.dark .bg-\[\#e9e7e0\] { background-color: var(--cell); }
+.dark .border-neutral-200 { border-color: var(--line); }
+.dark .border-neutral-400 { border-color: #666; }
+.dark .text-neutral-950,
+.dark .text-neutral-900 { color: #f5f3ee; }
+.dark .text-neutral-800 { color: #e7e4de; }
+.dark .text-neutral-700 { color: #cfccc5; }
+.dark .text-neutral-600 { color: #aaa7a0; }
+.dark .text-neutral-500 { color: #8d8a84; }
+.dark .hover\:text-neutral-950:hover,
+.dark .hover\:text-neutral-900:hover { color: #fff; }
+.dark .hover\:text-neutral-500:hover { color: #bdb9b2; }
+.dark .hover\:border-neutral-400:hover { border-color: #777; }
+
+.dark .experience-timeline-dot { background-color: #eceae5; }
+
+/* Stagger children animations */
+.stagger-children > * {
+  opacity: 0;
+  animation: blurIn 0.4s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(9) { animation-delay: 0.45s; }
+.stagger-children > *:nth-child(10) { animation-delay: 0.5s; }
+
+/* Plain lists: dotted leader between label and date, and hovering a row fades the others. */
+.leader {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 1px dotted var(--line);
+  transform: translateY(-4px);
+}
+.dim-list > li { transition: opacity 0.2s ease; }
+.dim-list:hover > li:not(:hover) { opacity: 0.4; }

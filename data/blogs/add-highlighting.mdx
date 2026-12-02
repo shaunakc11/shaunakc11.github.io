@@ -1,0 +1,172 @@
+---
+title: Add Syntax Highlighting, Line Numbers and Styling to Your MDX Blog
+date: '2024-03-22'
+description: 'In this post we will explore how to add syntax highlighting, line numbers, styling and more to your MDX blog for a better reading experience.'
+---
+
+In this continuation of my previous [post](/blogs/integrating-mdx-blog), where I demonstrated the integration of MDX into my Next.js site, we dive deeper into styling, syntax highlighting for your code blocks, line numbers and more.
+
+### Installing Dependencies
+---
+Let's start things off by installing neessary dependencies:
+
+```shellscript title="Terminal"
+npm install rehype-pretty-code shiki @tailwindcss/typography
+```
+
+### Configuring rehype-pretty-code
+---
+Now, it's time to configure rehype-pretty-code to enable syntax highlighting and prettify your code blocks. Navigate to your utils.ts file and implement the following changes:
+
+```js showLineNumbers title="src/lib/utils.ts"
+import rehypePrettyCode from "rehype-pretty-code"
+
+export const getPostDataBySlug = async (slug: string): Promise<Post> => {
+// Your existing code here
+  const { content, frontmatter } = await compileMDX({
+    source: file,
+    options: { parseFrontmatter: true,
+      mdxOptions: {
+        rehypePlugins: [
+          // @ts-expect-error
+          [rehypePrettyCode,
+            {
+              theme: 'one-dark-pro',
+              keepBackground: false,
+              filterMetaString: (string: string) =>
+                string.replace(/filename="[^"]*"/, ""),
+            }]
+        ]
+      }
+    }
+  })
+  return {
+    // Your existing code here
+}
+```
+
+For more options, refer to the [official documentation](https://rehype-pretty-code.netlify.app/#options)
+
+Now you should be able to see syntax highlighting in your code blocks.
+
+### Example MDX
+---
+````md showLineNumbers title="data/blogs/title.mdx"
+```js title="src/app/blogs/[slug]/page.tsx"
+const Page = async ({ params }: { params: { slug: string } }) => {
+  const post = await getPostDataBySlug(params.slug)
+  return (
+    <div className="prose">{post.content}</div>
+  )
+}
+```
+````
+
+This would render as:
+
+```js title="src/app/blogs/[slug]/page.tsx"
+const Page = async ({ params }: { params: { slug: string } }) => {
+  const post = await getPostDataBySlug(params.slug)
+  return (
+    <div className="prose">{post.content}</div>
+  )
+}
+```
+
+### Adding Line Numbers
+To further improve code readability, let's add line numbers to our code blocks. Start by creating a CSS file:
+
+```css showLineNumbers title="src/app/syntax-highlighting.css"
+code {
+  counter-reset: line;
+}
+ 
+code > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+ 
+  /* Other styling */
+  display: inline-block;
+  width: 1rem;
+  margin-right: 2rem;
+  text-align: right;
+  color: gray;
+}
+ 
+code[data-line-numbers-max-digits="2"] > [data-line]::before {
+  width: 2rem;
+}
+ 
+code[data-line-numbers-max-digits="3"] > [data-line]::before {
+  width: 3rem;
+}
+```
+
+Then, import this CSS file into your globals.css:
+
+```css showLineNumbers title="src/app/globals.css"
+@import "./syntax-highlisht.css";
+```
+
+Now, your code blocks will display line numbers alongside syntax highlighting.
+
+### Example MDX
+---
+````md showLineNumbers title="data/blogs/title.mdx"
+```js title="src/app/blogs/[slug]/page.tsx"
+const Page = async ({ params }: { params: { slug: string } }) => {
+  const post = await getPostDataBySlug(params.slug)
+  return (
+    <div className="prose">{post.content}</div>
+  )
+}
+```
+````
+
+This would render as:
+
+```js title="src/app/blogs/[slug]/page.tsx"
+const Page = async ({ params }: { params: { slug: string } }) => {
+  const post = await getPostDataBySlug(params.slug)
+  return (
+    <div className="prose">{post.content}</div>
+  )
+}
+```
+
+### Styling MDX
+---
+
+To style MDX we can use the `@tailwindcss/typography` plugin.
+
+Add this plugin in your `tailwind.config.ts` file:
+
+```js
+plugins: [require('@tailwindcss/typography'),],
+```
+
+Now, you can apply styles by adding `className="prose"` to the parent element.
+
+Which for me, is present in `src/app/blogs/[slug]/page.tsx`:
+
+```js showLineNumbers title="src/app/blogs/[slug]/page.tsx"
+const Page = async ({ params }: { params: { slug: string } }) => {
+  const post = await getPostDataBySlug(params.slug)
+  return (
+    <div className="prose">{post.content}</div>
+  )
+}
+```
+
+Feel free to customize the styles further by targeting specific elements. For example, you can target the `<h1>` tag by adding `prose-h1:text-white` to the classes.
+
+Refer to the [modifiers documentation](https://github.com/tailwindlabs/tailwindcss-typography?tab=readme-ov-file#element-modifiers).
+
+
+### Resources
+---
+- [rehype-pretty-code](https://rehype-pretty-code.netlify.app/)
+- [tailwindcss-typography](https://github.com/tailwindlabs/tailwindcss-typography?tab=readme-ov-file#installation)
+
+---
+Thank you for following along with this blog post. I hope you found the information helpful.
